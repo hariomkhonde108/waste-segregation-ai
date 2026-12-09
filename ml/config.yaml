@@ -1,0 +1,81 @@
+active_backend: "hybrid"
+confidence_threshold: 0.55
+top_k: 3
+hazardous_categories:
+  - "battery"
+  - "e-waste"
+  - "hazardous"
+  - "medical"
+hazardous_min_confidence: 0.01
+
+hf_waste:
+  model_id: "prithivMLmods/Augmented-Waste-Classifier-SigLIP2"
+  license: "apache-2.0"
+  label_map:
+    Battery: "battery"
+    Biological: "organic"
+    Cardboard: "cardboard"
+    Clothes: "textile"
+    Glass: "glass"
+    Metal: "metal"
+    Paper: "paper"
+    Plastic: "plastic"
+    Shoes: "textile"
+    Trash: "other"
+
+clip_zeroshot:
+  model_id: "openai/clip-vit-base-patch32"
+  license: "MIT"
+  temperature_scale: 1.0
+  prompts:
+    plastic:
+      - "a photo of a plastic bottle or plastic jug"
+      - "a photo of plastic packaging, plastic wrapper, or disposable plastic container"
+    paper:
+      - "a photo of clean office paper, printed sheets, or envelopes"
+      - "a photo of a newspaper, magazine, notebook, or paper bag"
+    cardboard:
+      - "a photo of a brown corrugated cardboard shipping box"
+      - "a photo of a flattened cardboard carton or cereal box"
+    glass:
+      - "a photo of a glass beverage bottle or wine bottle"
+      - "a photo of an empty glass food jar or mason jar"
+    metal:
+      - "a photo of an aluminum soda drink can or tin food can"
+      - "a photo of crumpled aluminum foil or metal bottle caps"
+    organic:
+      - "a photo of banana peels, apple cores, fruit scraps, or vegetable peels"
+      - "a photo of leftover food scraps, coffee grounds, or garden leaves"
+    textile:
+      - "a photo of discarded clothes, t-shirt, jeans, or cloth fabric"
+      - "a photo of old shoes, sneakers, bedsheets, or towels"
+    e-waste:
+      - "a photo of a cracked smartphone, old laptop, or electronic gadget"
+      - "a photo of tangled USB cables, power charger, circuit board, or headphones"
+    battery:
+      - "a photo of AA or AAA alkaline batteries or button cell batteries"
+      - "a photo of a lithium-ion battery pack, laptop battery, or power bank"
+    hazardous:
+      - "a photo of a spiral CFL compact fluorescent light bulb or fluorescent tube"
+      - "a photo of a metal paint can, leftover house paint, or paint thinner"
+      - "a photo of a household chemical bottle, bleach, pesticide, or aerosol spray can"
+    medical:
+      - "a photo of a disposable medical syringe, needle, or lancet"
+      - "a photo of medicine blister pill packs, bandages, or medical gauze"
+    other:
+      - "a photo of a broken ceramic mug, porcelain plate, or pottery shard"
+      - "a photo of styrofoam foam packaging or a foil chip snack bag"
+    unsure:
+      - "a photo of a person, human face, or selfie portrait"
+      - "a photo of a scenic outdoor landscape, mountains, sky, trees, or building"
+      - "a blurry, pitch dark, or blank out-of-focus photo with no clear object"
+
+hybrid:
+  hf_weight: 0.35
+  clip_weight: 0.65
+  unsure_override_threshold: 0.55
+  specialized_override_threshold: 0.45
+  specialized_categories:
+    - "e-waste"
+    - "hazardous"
+    - "medical"
