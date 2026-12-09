@@ -16,9 +16,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 COPY backend/requirements.txt /app/backend/requirements.txt
 
 RUN pip install --upgrade pip \
-    && pip install --extra-index-url https://download.pytorch.org/whl/cpu torch \
+    && pip install --extra-index-url https://download.pytorch.org/whl/cpu torch torchvision \
     && pip install -r /app/backend/requirements.txt \
-    && pip install "transformers>=4.48.0" "huggingface_hub>=0.27.0" "open-clip-torch>=2.29.0"
+    && pip install "transformers>=4.48.0" "huggingface_hub>=0.27.0"
 
 COPY backend/ /app/backend/
 COPY ml/ /app/ml/
@@ -29,4 +29,4 @@ EXPOSE 8000
 HEALTHCHECK --interval=30s --timeout=10s --start-period=60s --retries=3 \
     CMD curl -fsS http://127.0.0.1:8000/health || exit 1
 
-CMD ["uvicorn", "backend.main:app", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["sh", "-c", "uvicorn backend.main:app --host 0.0.0.0 --port ${PORT:-8000}"]
