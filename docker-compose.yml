@@ -1,0 +1,40 @@
+services:
+  backend:
+    build:
+      context: .
+      dockerfile: backend/Dockerfile
+    ports:
+      - "8000:8000"
+    environment:
+      APP_NAME: ${APP_NAME:-Waste Segregation AI}
+      DEFAULT_REGION: ${DEFAULT_REGION:-india}
+      MAX_IMAGE_BYTES: ${MAX_IMAGE_BYTES:-10485760}
+      ML_BACKEND: ${ML_BACKEND:-hybrid}
+      EAGER_LOAD_MODEL: ${EAGER_LOAD_MODEL:-true}
+      CORS_ORIGINS: ${CORS_ORIGINS:-*}
+      HF_HUB_DISABLE_SYMLINKS_WARNING: ${HF_HUB_DISABLE_SYMLINKS_WARNING:-1}
+    volumes:
+      - hf_cache:/root/.cache/huggingface
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://127.0.0.1:8000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 60s
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+      args:
+        VITE_API_BASE_URL: ${VITE_API_BASE_URL:-/api}
+    ports:
+      - "3000:80"
+    depends_on:
+      backend:
+        condition: service_healthy
+    restart: unless-stopped
+
+volumes:
+  hf_cache:
