@@ -1,0 +1,540 @@
+version: "1.0"
+default_region: "india"
+
+categories:
+  plastic:
+    label: "Plastic"
+    is_hazardous: false
+    description: "Bottles, jugs, tubs, rigid containers, and clean recyclable plastic packaging."
+    examples:
+      - "PET water bottle"
+      - "HDPE milk or detergent jug"
+      - "clean food container"
+      - "plastic cup or lid"
+
+  paper:
+    label: "Paper"
+    is_hazardous: false
+    description: "Clean, dry office paper, newspapers, magazines, envelopes, and paper bags."
+    examples:
+      - "newspaper"
+      - "office paper"
+      - "magazine"
+      - "notebook"
+      - "brown paper bag"
+
+  cardboard:
+    label: "Cardboard"
+    is_hazardous: false
+    description: "Corrugated shipping boxes, cereal/shoe boxes, and clean paperboard cartons."
+    examples:
+      - "shipping box"
+      - "cereal box"
+      - "shoe box"
+      - "corrugated carton"
+
+  glass:
+    label: "Glass"
+    is_hazardous: false
+    description: "Food jars and beverage bottles (clear, green, or brown container glass). Excludes bulbs, mirrors, and ceramics."
+    examples:
+      - "glass beverage bottle"
+      - "jam or pickle jar"
+      - "sauce bottle"
+
+  metal:
+    label: "Metal"
+    is_hazardous: false
+    description: "Aluminum drink cans, steel/tin food cans, clean aluminum foil/trays, and metal jar lids."
+    examples:
+      - "aluminum soda can"
+      - "tin food can"
+      - "clean aluminum foil"
+      - "metal bottle cap"
+
+  organic:
+    label: "Organic / Food"
+    is_hazardous: false
+    description: "Biodegradable kitchen scraps, fruit and vegetable peels, coffee grounds, tea leaves, eggshells, and yard trimmings."
+    examples:
+      - "banana peel"
+      - "vegetable scraps"
+      - "coffee grounds"
+      - "leftover cooked food"
+      - "dry garden leaves"
+
+  textile:
+    label: "Textile"
+    is_hazardous: false
+    description: "Clothing, bedsheets, towels, footwear, and clean fabric scraps free of chemical or oil contamination."
+    examples:
+      - "cotton t-shirt"
+      - "denim jeans"
+      - "bedsheet or towel"
+      - "clean fabric scrap"
+
+  e-waste:
+    label: "E-Waste"
+    is_hazardous: true
+    description: "Discarded electrical and electronic devices, circuit boards, chargers, cables, phones, laptops, and small appliances."
+    examples:
+      - "smartphone"
+      - "laptop or tablet"
+      - "USB cable or power adapter"
+      - "printed circuit board"
+      - "headphones"
+
+  battery:
+    label: "Battery"
+    is_hazardous: true
+    description: "Single-use and rechargeable batteries including alkaline, lithium-ion, NiMH, button cells, and power banks."
+    examples:
+      - "AA/AAA alkaline battery"
+      - "lithium-ion cell"
+      - "coin/button cell"
+      - "laptop battery"
+      - "portable power bank"
+
+  hazardous:
+    label: "Hazardous (Chemicals, Paint, Bulbs)"
+    is_hazardous: true
+    description: "Household chemicals, paints, solvents, pesticides, motor oil, pressurized aerosols, CFL/fluorescent bulbs, and mercury items."
+    examples:
+      - "paint can"
+      - "CFL bulb"
+      - "fluorescent tube light"
+      - "pesticide or solvent bottle"
+      - "bleach or acid cleaner"
+
+  medical:
+    label: "Medical / Sharps"
+    is_hazardous: true
+    description: "Needles, syringes, lancets, soiled bandages/gauze, sanitary waste, diapers, and expired or unused medicines."
+    examples:
+      - "syringe or insulin needle"
+      - "blood glucose lancet"
+      - "soiled gauze or bandage"
+      - "sanitary pad or diaper"
+      - "expired medicine blister pack"
+
+  other:
+    label: "Other"
+    is_hazardous: false
+    description: "Non-hazardous items outside standard recycling or compost streams, such as ceramics, multi-layer wrappers, Styrofoam, or composite goods."
+    examples:
+      - "broken ceramic mug"
+      - "multi-layer chip packet"
+      - "expanded polystyrene foam"
+      - "rubber footwear"
+
+  unsure:
+    label: "Unsure / Not Waste"
+    is_hazardous: false
+    description: "Fallback category when model confidence is low, multiple items overlap, or the image does not clearly show waste."
+    examples:
+      - "blurry or dark photo"
+      - "cluttered background"
+      - "unrecognized or non-waste object"
+
+regions:
+  india:
+    label: "India (Swachh Bharat / SWM Rules 2016)"
+    description: "Default Indian segregation scheme aligned with Solid Waste Management Rules 2016, E-Waste Rules 2022, and Battery Waste Rules 2022."
+    categories:
+      plastic:
+        bin_name: "Dry / Recyclable Waste (Blue Bin)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Empty and quickly rinse bottles, tubs, or containers to remove food residue."
+          - "Air-dry the plastic and crush bottles flat to reduce volume."
+          - "Place clean, dry plastic in the Blue bin or hand it to an authorized dry-waste collector."
+        warning: null
+
+      paper:
+        bin_name: "Dry / Recyclable Waste (Blue Bin)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Ensure paper is completely clean and dry; keep grease-stained tissues out of paper recycling."
+          - "Remove plastic folders, spiral bindings, or heavy tape where easily detachable."
+          - "Place flat in the Blue dry waste bin or bundle for local paper recyclers (kabadiwala)."
+        warning: null
+
+      cardboard:
+        bin_name: "Dry / Recyclable Waste (Blue Bin)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Remove plastic tape, foam inserts, and shipping labels if possible."
+          - "Flatten corrugated boxes completely and keep them dry."
+          - "Place in the Blue dry waste bin or hand over with dry recyclables."
+        warning: null
+
+      glass:
+        bin_name: "Dry / Recyclable Waste (Blue Bin)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Empty and rinse bottles or jars, and separate metal or plastic caps."
+          - "Keep glass isolated from wet waste so shards never contaminate compost."
+          - "Place intact glass in the Blue bin; wrap broken glass securely in thick newspaper and label before binning."
+        warning: "Sharp injury risk: wrap broken glass tightly in thick newspaper or cardboard and mark 'Broken Glass' before placing in dry waste."
+
+      metal:
+        bin_name: "Dry / Recyclable Waste (Blue Bin)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Empty and rinse aluminum beverage cans, tin cans, and foil trays."
+          - "Tuck detached sharp tin lids safely inside the can."
+          - "Place clean, dry metal items in the Blue dry waste bin."
+        warning: null
+
+      organic:
+        bin_name: "Wet / Biodegradable Waste (Green Bin)"
+        bin_color: "Green"
+        bin_hex: "#16A34A"
+        steps:
+          - "Drain excess liquid or gravy before putting food waste in the bin."
+          - "Remove all plastic bags, stickers, twist ties, and aluminum foil."
+          - "Place in the Green wet waste bin for daily municipal collection or home composting."
+        warning: null
+
+      textile:
+        bin_name: "Dry / Recyclable Waste (Blue Bin)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Donate clean, wearable clothing or linen to local NGOs or collection drives first."
+          - "Verify discarded fabric is dry and free of oil, paint, or chemical spills."
+          - "Place clean unwearable textiles in the Blue dry waste bin or textile recycling drop-off."
+        warning: null
+
+      e-waste:
+        bin_name: "Authorized E-Waste / Battery Drop-off"
+        bin_color: "Purple"
+        bin_hex: "#7C3AED"
+        steps:
+          - "Back up and factory-reset phones, laptops, or storage devices before handover."
+          - "Keep electronics intact without dismantling screens, circuit boards, or internal batteries."
+          - "Drop off at an authorized E-Waste collection center, brand take-back bin, or municipal RRR center."
+        warning: "Toxic heavy-metal hazard: never mix e-waste into household Blue or Green bins or burn cables—lead, mercury, and cadmium leach into soil and water."
+
+      battery:
+        bin_name: "Authorized E-Waste / Battery Drop-off"
+        bin_color: "Purple"
+        bin_hex: "#7C3AED"
+        steps:
+          - "Cover exposed battery terminals (especially lithium and 9V cells) with electrical or clear tape."
+          - "Store upright in a cool, dry container away from loose metal objects and heat."
+          - "Take to an authorized battery drop-off point, electronics store take-back box, or municipal collection center."
+        warning: "Fire & toxic leak hazard: never puncture, crush, or throw batteries into household bins—damaged lithium cells can ignite in waste trucks."
+
+      hazardous:
+        bin_name: "Domestic Hazardous Bin (Red)"
+        bin_color: "Red"
+        bin_hex: "#DC2626"
+        steps:
+          - "Keep paints, solvents, cleaners, and pesticides tightly sealed in original labeled containers."
+          - "Pack CFL bulbs and fluorescent tubes in protective sleeves or cardboard to prevent breakage."
+          - "Place in the Red/Black domestic hazardous bin or hand over separately to municipal hazardous collectors."
+        warning: "Chemical & mercury hazard: never pour paints or solvents down drains, never crush CFL/tube bulbs, and never mix into wet or dry bins."
+
+      medical:
+        bin_name: "Biomedical / Sanitary Bag (Red Bin)"
+        bin_color: "Red"
+        bin_hex: "#DC2626"
+        steps:
+          - "Place needles, syringes, or lancets inside a rigid, puncture-proof container with a sealed lid."
+          - "Wrap sanitary waste or soiled dressings securely in newspaper or a marked Red bag per SWM Rules 2016."
+          - "Hand over separately in the Red domestic hazardous/biomedical stream; return unused medicines to pharmacy take-back."
+        warning: "Biohazard & needle-stick risk: never place loose sharps, syringes, or soiled medical waste into regular dry or wet bins."
+
+      other:
+        bin_name: "Dry / Non-Recyclable Waste (Blue Bin)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Confirm the item contains no batteries, electronics, chemicals, or medical waste."
+          - "Ensure the item is dry and free of food or liquid residue."
+          - "Place clean inert rejects (such as wrapped ceramic shards or multi-layer wrappers) in the Blue dry waste stream."
+        warning: null
+
+      unsure:
+        bin_name: "Retake Photo / Verify Manually"
+        bin_color: "Grey"
+        bin_hex: "#64748B"
+        steps:
+          - "Hold disposal until you verify the item is not hazardous, electronic, or battery-powered."
+          - "Retake the photo in bright light against a plain background with a single item centered."
+          - "Check packaging symbols or local municipal dry/wet/hazardous rules before binning."
+        warning: null
+
+  eu:
+    label: "European Union / Germany"
+    description: "EU & German municipal segregation model (Yellow packaging, Blue paper, Glass banks, Brown bio, Residual, and Wertstoffhof/Schadstoffmobil)."
+    categories:
+      plastic:
+        bin_name: "Yellow Packaging Bin (Gelbe Tonne)"
+        bin_color: "Yellow"
+        bin_hex: "#CA8A04"
+        steps:
+          - "Empty plastic packaging thoroughly (spoon-clean; heavy washing is unnecessary)."
+          - "Pull foil lids off yogurt cups and keep different materials unnested for optical sorting."
+          - "Place packaging in the Yellow bin/bag (Gelbe Tonne); return deposit (Pfand) bottles to supermarkets."
+        warning: null
+
+      paper:
+        bin_name: "Blue Paper Bin (Blaue Tonne)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Place clean, dry newspapers, office paper, magazines, and paper bags in the Blue bin."
+          - "Keep grease-stained tissues, kitchen towels, and thermal receipts out (put those in Residual waste)."
+          - "Remove plastic window films or binders when practical."
+        warning: null
+
+      cardboard:
+        bin_name: "Blue Paper Bin (Blaue Tonne)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Remove plastic packing tape, bubble wrap, and foam inserts."
+          - "Flatten corrugated shipping boxes completely to save bin capacity."
+          - "Place in the Blue paper/cardboard bin or bring oversized cartons to a local Wertstoffhof."
+        warning: null
+
+      glass:
+        bin_name: "Glass Bank (Altglascontainer)"
+        bin_color: "Green / White"
+        bin_hex: "#059669"
+        steps:
+          - "Empty jars and bottles and put metal/plastic lids in the Yellow bin."
+          - "Sort into White (clear), Green, or Brown glass bank openings during permitted daytime hours."
+          - "Return Pfand deposit glass to stores; dispose of ceramics or heat-proof glass in Residual waste."
+        warning: "Handling & sorting warning: wrap broken container glass safely before transport, and never place mirrors, bulbs, or window glass in glass banks."
+
+      metal:
+        bin_name: "Yellow Packaging Bin (Gelbe Tonne)"
+        bin_color: "Yellow"
+        bin_hex: "#CA8A04"
+        steps:
+          - "Empty food cans, spray cans without propellant, and clean foil trays completely."
+          - "Place metal packaging and jar lids in the Yellow bin (return Pfand cans at stores)."
+          - "Bring non-packaging scrap metal (cookware, tools) to a municipal Wertstoffhof."
+        warning: null
+
+      organic:
+        bin_name: "Brown Bio Bin (Biotonne)"
+        bin_color: "Brown"
+        bin_hex: "#92400E"
+        steps:
+          - "Place food scraps, coffee grounds, eggshells, and yard clippings into the Brown bio bin."
+          - "Wrap wet scraps in newspaper or paper bags—never use conventional plastic bags."
+          - "Drain excess liquids so waste does not odor or freeze to the bin."
+        warning: null
+
+      textile:
+        bin_name: "Textile Container (Altkleidercontainer)"
+        bin_color: "Orange"
+        bin_hex: "#EA580C"
+        steps:
+          - "Keep clean, dry garments and tie pairs of shoes together in a closed bag."
+          - "Drop off at an approved Altkleidercontainer or charity collection point per EU separate textile rules."
+          - "Place oil-, paint-, or solvent-soaked rags in Residual or Hazardous waste instead."
+        warning: null
+
+      e-waste:
+        bin_name: "Wertstoffhof / Retailer Take-Back"
+        bin_color: "Purple"
+        bin_hex: "#7C3AED"
+        steps:
+          - "Wipe personal data and remove any detachable batteries from the device."
+          - "Return small electronics (under 25 cm) free of charge to large supermarkets or electronics stores."
+          - "Drop larger electrical appliances at a municipal Recycling Depot (Wertstoffhof) under WEEE rules."
+        warning: "Strictly banned from household bins (ElektroG / WEEE): electronic devices contain toxic heavy metals and fire-risk components."
+
+      battery:
+        bin_name: "Retail Battery Box / Wertstoffhof"
+        bin_color: "Purple"
+        bin_hex: "#7C3AED"
+        steps:
+          - "Tape exposed terminals on lithium-ion, coin, and 9V batteries to prevent short circuits."
+          - "Keep batteries strictly out of Yellow, Blue, Brown, and Residual bins."
+          - "Drop into supermarket/drugstore battery collection boxes or bring to a municipal Wertstoffhof."
+        warning: "Severe fire hazard: EU Battery Regulation prohibits household bin disposal—crushed lithium cells can spark fires in collection vehicles."
+
+      hazardous:
+        bin_name: "Special Recycling Depot (Schadstoffmobil)"
+        bin_color: "Red"
+        bin_hex: "#DC2626"
+        steps:
+          - "Keep paints, solvents, oils, and pesticides tightly closed in original labeled containers."
+          - "Pack CFL and fluorescent bulbs carefully so glass tubes remain unbroken."
+          - "Hand over at a municipal Schadstoffmobil, Wertstoffhof hazardous desk, or retail bulb drop-off."
+        warning: "Toxic & mercury hazard: never pour chemicals into drains, never crush fluorescent lamps, and never dispose in household bins."
+
+      medical:
+        bin_name: "Sharps Container / Pharmacy & Residual"
+        bin_color: "Red"
+        bin_hex: "#DC2626"
+        steps:
+          - "Seal needles, syringes, and lancets inside a rigid, puncture-proof sharps container."
+          - "Return unused or expired medicines to participating pharmacies or the Schadstoffmobil."
+          - "Follow local municipal guidance for sealed sharps drop-off (Wertstoffhof/clinic) vs sealed Restmüll."
+        warning: "Biohazard & needle-stick risk: never discard loose sharps in any bin and never flush unused medications down toilets or sinks."
+
+      other:
+        bin_name: "Grey/Black Residual Bin (Restmüll)"
+        bin_color: "Dark Grey"
+        bin_hex: "#374151"
+        steps:
+          - "Verify the item contains no batteries, electronics, or hazardous chemicals."
+          - "Wrap sharp ceramic or porcelain pieces in newspaper before disposal."
+          - "Place non-recyclable composites, vacuum bags, and ceramics in the Residual bin (Restmüll)."
+        warning: null
+
+      unsure:
+        bin_name: "Retake Photo / Verify Manually"
+        bin_color: "Grey"
+        bin_hex: "#64748B"
+        steps:
+          - "Do not place ambiguous items into recycling or residual bins if they may contain electronics or chemicals."
+          - "Retake a sharp, well-lit photo with one item centered on a plain background."
+          - "Check your local municipal waste guide (Abfallratgeber) before binning."
+        warning: null
+
+  us:
+    label: "United States (Municipal Recycling)"
+    description: "Standard US curbside single-stream recycling, organics compost, landfill trash, and certified hazardous/e-waste/sharps drop-offs."
+    categories:
+      plastic:
+        bin_name: "Blue Single-Stream Recycling"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Empty and rinse rigid #1, #2, and #5 plastic bottles, jugs, and tubs."
+          - "Twist caps back onto empty bottles and place loosely in the Blue bin (never bag recyclables)."
+          - "Take clean plastic bags and stretchy film to grocery store drop-off bins instead."
+        warning: null
+
+      paper:
+        bin_name: "Blue Single-Stream Recycling"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Keep newspapers, office paper, mail, and magazines dry and uncontaminated."
+          - "Put food-soiled paper towels and napkins into Green organics or landfill trash instead."
+          - "Place shredded paper in a sealed paper bag if your city allows, or drop at local paper recycling."
+        warning: null
+
+      cardboard:
+        bin_name: "Blue Single-Stream Recycling"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Flatten all corrugated boxes and paperboard cartons completely."
+          - "Remove plastic air pillows, foam padding, and heavily greased pizza box linings."
+          - "Place dry flattened cardboard loosely in the Blue recycling cart."
+        warning: null
+
+      glass:
+        bin_name: "Blue Recycling (or Glass Drop-off)"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Empty and rinse glass jars and bottles; check whether your city accepts glass curbside or at drop-off depots."
+          - "Recycle large metal lids separately and avoid putting Pyrex, mirrors, or ceramics in recycling."
+          - "If broken, wrap shards securely in cardboard/newspaper and label 'Broken Glass' in landfill trash."
+        warning: "Safety warning: wrap broken glass in heavy paper or cardboard and tape shut before placing in trash to protect collection workers."
+
+      metal:
+        bin_name: "Blue Single-Stream Recycling"
+        bin_color: "Blue"
+        bin_hex: "#2563EB"
+        steps:
+          - "Empty and lightly rinse aluminum beverage cans and steel/tin food cans."
+          - "Ball clean aluminum foil into a sphere at least 2 inches wide so optical/eddy sorters capture it."
+          - "Place loose in the Blue recycling bin; take scrap metal to a local transfer station."
+        warning: null
+
+      organic:
+        bin_name: "Green Compost / Organics Bin"
+        bin_color: "Green"
+        bin_hex: "#16A34A"
+        steps:
+          - "Place fruit/vegetable scraps, coffee grounds, yard trimmings, and food-soiled paper in the Green bin."
+          - "Remove produce PLU stickers, rubber bands, plastic bags, and twist ties."
+          - "Compost at home or use a community compost drop-off if curbside organics is unavailable."
+        warning: null
+
+      textile:
+        bin_name: "Textile Donation / Reuse Drop-off"
+        bin_color: "Teal"
+        bin_hex: "#0D9488"
+        steps:
+          - "Donate clean, wearable clothing, linens, and shoes to local thrift stores or charities."
+          - "Use municipal or retail textile recycling bins for clean worn-out fabrics."
+          - "Never put clothing or fabric in Blue curbside recycling—textiles jam sorting equipment."
+        warning: null
+
+      e-waste:
+        bin_name: "E-Stewards / R2 Certified Drop-off"
+        bin_color: "Purple"
+        bin_hex: "#7C3AED"
+        steps:
+          - "Back up and factory-reset phones, computers, and storage drives."
+          - "Remove loose batteries if accessible and recycle them in a separate battery box."
+          - "Drop off at an e-Stewards/R2 certified recycler, municipal e-waste drive, or electronics retailer take-back."
+        warning: "Toxic & fire hazard: never put electronics in curbside recycling or trash—many states legally prohibit landfilling e-waste."
+
+      battery:
+        bin_name: "Call2Recycle / HHW Drop-off"
+        bin_color: "Purple"
+        bin_hex: "#7C3AED"
+        steps:
+          - "Tape over terminals on lithium, coin-cell, and 9V batteries using clear or electrical tape."
+          - "Keep batteries out of all curbside recycling and landfill trash carts."
+          - "Drop off at a Call2Recycle retail bin (hardware/electronics stores) or Household Hazardous Waste (HHW) site."
+        warning: "Severe fire hazard: batteries placed in curbside bins frequently get crushed in trucks and sorting facilities, sparking lithium fires."
+
+      hazardous:
+        bin_name: "Household Hazardous Waste (HHW)"
+        bin_color: "Red"
+        bin_hex: "#DC2626"
+        steps:
+          - "Keep chemicals, oil-based paint, solvents, and pesticides tightly sealed in original containers."
+          - "Place CFL bulbs and fluorescent tubes in protective sleeves to prevent breakage."
+          - "Take to your municipal Household Hazardous Waste (HHW) center, PaintCare site, or hardware store bulb bin."
+        warning: "Toxic, flammable & mercury hazard: never pour chemicals down drains or storm sewers, never crush CFL bulbs, and never bin with household trash."
+
+      medical:
+        bin_name: "FDA-Cleared Sharps Container / DEA Take-Back"
+        bin_color: "Red"
+        bin_hex: "#DC2626"
+        steps:
+          - "Drop needles, syringes, and lancets immediately into an FDA-cleared puncture-proof sharps container."
+          - "Dispose of sealed sharps containers via local drop-off kiosks, mail-back kits, or state-approved household rules."
+          - "Take unused medications to a DEA drug take-back kiosk or pharmacy; do not flush unless listed on the FDA flush list."
+        warning: "Biohazard & needle-stick risk: never throw loose sharps into Blue recycling or trash—needles severely injure recycling workers."
+
+      other:
+        bin_name: "Black / Grey Landfill Trash"
+        bin_color: "Dark Grey"
+        bin_hex: "#374151"
+        steps:
+          - "Confirm the item has no batteries, electronics, chemicals, or medical sharps."
+          - "Avoid 'wish-cycling' multi-layer snack bags, Styrofoam, or ceramics in the Blue bin."
+          - "Wrap sharp ceramic edges before placing into the Black/Grey landfill trash cart."
+        warning: null
+
+      unsure:
+        bin_name: "Retake Photo / Verify Manually"
+        bin_color: "Grey"
+        bin_hex: "#64748B"
+        steps:
+          - "Hold off on binning if the item could contain a battery, electronics, or hazardous chemicals."
+          - "Retake the photo in good lighting with a single item centered against a plain surface."
+          - "Check your local city or hauler recycling search tool before disposing."
+        warning: null
