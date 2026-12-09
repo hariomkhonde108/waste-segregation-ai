@@ -36,20 +36,35 @@ DEFAULT_HF_LABEL_MAP: dict[str, str] = {
 }
 
 
-def _load_pretrained(loader_cls: Any, model_id: str, local_files_only: bool | None) -> Any:
+def _load_pretrained(
+    loader_cls: Any,
+    model_id: str,
+    local_files_only: bool | None,
+    **extra_kwargs: Any,
+) -> Any:
     """Prefer cached weights first to avoid network timeouts when offline."""
-    if local_files_only is not None:
+    def _call(local: bool | None) -> Any:
+        kwargs = dict(extra_kwargs)
+        if local is not None:
+            kwargs["local_files_only"] = local
         try:
-            return loader_cls.from_pretrained(model_id, local_files_only=local_files_only)
+            return loader_cls.from_pretrained(model_id, **kwargs)
         except TypeError:
+            # Fallback for unit-test stubs or older loader signatures without extra kwargs.
+            if local is not None:
+                try:
+                    return loader_cls.from_pretrained(model_id, local_files_only=local)
+                except TypeError:
+                    return loader_cls.from_pretrained(model_id)
             return loader_cls.from_pretrained(model_id)
 
+    if local_files_only is not None:
+        return _call(local_files_only)
+
     try:
-        return loader_cls.from_pretrained(model_id, local_files_only=True)
-    except TypeError:
-        return loader_cls.from_pretrained(model_id)
+        return _call(True)
     except (OSError, ValueError):
-        return loader_cls.from_pretrained(model_id, local_files_only=False)
+        return _call(False)
 
 
 class HFWasteClassifier(Classifier):
@@ -68,6 +83,7 @@ class HFWasteClassifier(Classifier):
         hazardous_min_confidence: float = 0.0,
         local_files_only: bool | None = None,
         device: str | None = None,
+        low_memory: bool = False,
     ) -> None:
         self.model_id = model_id
         merged_map = dict(DEFAULT_HF_LABEL_MAP)
@@ -88,6 +104,7 @@ class HFWasteClassifier(Classifier):
         self.hazardous_min_confidence = float(hazardous_min_confidence)
         self.local_files_only = local_files_only
         self.device = device or "cpu"
+        self.low_memory = bool(low_memory)
 
         self._lock = threading.Lock()
         self._processor: Any = None
@@ -100,11 +117,19 @@ class HFWasteClassifier(Classifier):
         with self._lock:
             if self.is_loaded():
                 return
+            if self.low_memory:
+                torch.set_num_threads(1)
             processor = _load_pretrained(
                 AutoImageProcessor, self.model_id, self.local_files_only
             )
+            load_kwargs: dict[str, Any] = {}
+            if self.low_memory:
+                load_kwargs = {"dtype": torch.bfloat16, "low_cpu_mem_usage": True}
             model = _load_pretrained(
-                AutoModelForImageClassification, self.model_id, self.local_files_only
+                AutoModelForImageClassification,
+                self.model_id,
+                self.local_files_only,
+                **load_kwargs,
             )
             if hasattr(model, "to"):
                 model.to(self.device)
@@ -138,10 +163,18 @@ class HFWasteClassifier(Classifier):
         inputs = self._processor(images=rgb_image, return_tensors="pt")
         if self.device != "cpu" and hasattr(inputs, "to"):
             inputs = inputs.to(self.device)
+        model_dtype = getattr(self._model, "dtype", None)
+        if (
+            isinstance(model_dtype, torch.dtype)
+            and "pixel_values" in inputs
+            and isinstance(inputs["pixel_values"], torch.Tensor)
+            and inputs["pixel_values"].is_floating_point()
+        ):
+            inputs["pixel_values"] = inputs["pixel_values"].to(dtype=model_dtype)
 
         with torch.no_grad():
             outputs = self._model(**inputs)
-            logits = outputs.logits
+            logits = outputs.logits.float()
             probs = torch.softmax(logits, dim=-1)[0].detach().cpu().tolist()
 
         elapsed_ms = (time.perf_counter() - start) * 1000.0

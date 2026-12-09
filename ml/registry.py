@@ -50,6 +50,7 @@ def _build_hf_classifier(
     hazardous_min_confidence: float,
     local_files_only: bool | None,
     device: str | None,
+    low_memory: bool,
 ) -> Classifier:
     from ml.hf_waste import DEFAULT_HF_MODEL_ID, HFWasteClassifier
 
@@ -63,6 +64,7 @@ def _build_hf_classifier(
         hazardous_min_confidence=hazardous_min_confidence,
         local_files_only=local_files_only,
         device=device,
+        low_memory=low_memory,
     )
 
 
@@ -75,6 +77,7 @@ def _build_clip_classifier(
     hazardous_min_confidence: float,
     local_files_only: bool | None,
     device: str | None,
+    low_memory: bool,
 ) -> Classifier:
     from ml.clip_zeroshot import DEFAULT_CLIP_MODEL_ID, CLIPZeroShotClassifier
 
@@ -89,6 +92,7 @@ def _build_clip_classifier(
         hazardous_min_confidence=hazardous_min_confidence,
         local_files_only=local_files_only,
         device=device,
+        low_memory=low_memory,
     )
 
 
@@ -125,6 +129,8 @@ def create_classifier(
     hazardous_min_confidence = float(config.get("hazardous_min_confidence", 0.01))
     local_files_only = _parse_optional_bool(os.environ.get("ML_LOCAL_FILES_ONLY"))
     device = os.environ.get("ML_DEVICE") or config.get("device")
+    env_low_mem = _parse_optional_bool(os.environ.get("ML_LOW_MEMORY"))
+    low_memory = bool(env_low_mem if env_low_mem is not None else config.get("low_memory", False))
 
     if backend == "hf_waste":
         classifier = _build_hf_classifier(
@@ -135,6 +141,7 @@ def create_classifier(
             hazardous_min_confidence=hazardous_min_confidence,
             local_files_only=local_files_only,
             device=device,
+            low_memory=low_memory,
         )
     elif backend == "clip_zeroshot":
         classifier = _build_clip_classifier(
@@ -145,6 +152,7 @@ def create_classifier(
             hazardous_min_confidence=hazardous_min_confidence,
             local_files_only=local_files_only,
             device=device,
+            low_memory=low_memory,
         )
     else:
         from ml.clip_zeroshot import CLIPZeroShotClassifier
@@ -159,6 +167,7 @@ def create_classifier(
             hazardous_min_confidence=hazardous_min_confidence,
             local_files_only=local_files_only,
             device=device,
+            low_memory=low_memory,
         )
         clip_classifier = _build_clip_classifier(
             config,
@@ -168,6 +177,7 @@ def create_classifier(
             hazardous_min_confidence=hazardous_min_confidence,
             local_files_only=local_files_only,
             device=device,
+            low_memory=low_memory,
         )
         assert isinstance(hf_classifier, HFWasteClassifier)
         assert isinstance(clip_classifier, CLIPZeroShotClassifier)

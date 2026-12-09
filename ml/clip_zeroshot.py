@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import gc
 import threading
 import time
 from collections.abc import Iterable, Mapping, Sequence
@@ -114,6 +115,7 @@ class CLIPZeroShotClassifier(Classifier):
         hazardous_min_confidence: float = 0.0,
         local_files_only: bool | None = None,
         device: str | None = None,
+        low_memory: bool = False,
     ) -> None:
         self.model_id = model_id
         source_prompts = prompts if prompts is not None else DEFAULT_CLIP_PROMPTS
@@ -139,6 +141,7 @@ class CLIPZeroShotClassifier(Classifier):
         self.hazardous_min_confidence = float(hazardous_min_confidence)
         self.local_files_only = local_files_only
         self.device = device or "cpu"
+        self.low_memory = bool(low_memory)
 
         self._lock = threading.Lock()
         self._processor: Any = None
@@ -156,8 +159,16 @@ class CLIPZeroShotClassifier(Classifier):
             if self.is_loaded():
                 return
 
+            if self.low_memory:
+                torch.set_num_threads(1)
+
             processor = _load_pretrained(CLIPProcessor, self.model_id, self.local_files_only)
-            model = _load_pretrained(CLIPModel, self.model_id, self.local_files_only)
+            load_kwargs: dict[str, Any] = {}
+            if self.low_memory:
+                load_kwargs = {"dtype": torch.bfloat16, "low_cpu_mem_usage": True}
+            model = _load_pretrained(
+                CLIPModel, self.model_id, self.local_files_only, **load_kwargs
+            )
             if hasattr(model, "to"):
                 model.to(self.device)
             if hasattr(model, "eval"):
@@ -177,7 +188,7 @@ class CLIPZeroShotClassifier(Classifier):
             with torch.no_grad():
                 raw_text_features = _extract_feature_tensor(
                     model.get_text_features(**text_inputs)
-                )
+                ).float()
                 text_features = raw_text_features / raw_text_features.norm(
                     p=2, dim=-1, keepdim=True
                 ).clamp(min=1e-12)
@@ -185,6 +196,13 @@ class CLIPZeroShotClassifier(Classifier):
             logit_scale = 100.0
             if hasattr(model, "logit_scale") and isinstance(model.logit_scale, torch.Tensor):
                 logit_scale = float(model.logit_scale.exp().detach().cpu().item())
+
+            if self.low_memory:
+                # Text encoder is no longer needed once prompt embeddings are cached.
+                for attr in ("text_model", "text_projection"):
+                    if hasattr(model, attr):
+                        delattr(model, attr)
+                gc.collect()
 
             self._processor = processor
             self._model = model
@@ -212,11 +230,19 @@ class CLIPZeroShotClassifier(Classifier):
         image_inputs = self._processor(images=rgb_image, return_tensors="pt")
         if self.device != "cpu" and hasattr(image_inputs, "to"):
             image_inputs = image_inputs.to(self.device)
+        model_dtype = getattr(self._model, "dtype", None)
+        if (
+            isinstance(model_dtype, torch.dtype)
+            and "pixel_values" in image_inputs
+            and isinstance(image_inputs["pixel_values"], torch.Tensor)
+            and image_inputs["pixel_values"].is_floating_point()
+        ):
+            image_inputs["pixel_values"] = image_inputs["pixel_values"].to(dtype=model_dtype)
 
         with torch.no_grad():
             raw_image_features = _extract_feature_tensor(
                 self._model.get_image_features(**image_inputs)
-            )
+            ).float()
             image_features = raw_image_features / raw_image_features.norm(
                 p=2, dim=-1, keepdim=True
             ).clamp(min=1e-12)
