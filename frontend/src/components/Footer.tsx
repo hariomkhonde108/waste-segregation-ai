@@ -1,4 +1,4 @@
-import { Lock, Sparkles, BookOpenCheck } from 'lucide-react';
+import { Lock, Sparkles, BookOpenCheck, Users } from 'lucide-react';
 
 export function Footer() {
   return (
@@ -22,6 +22,14 @@ export function Footer() {
           Uploaded photos have EXIF metadata stripped in memory and are discarded immediately after classification.
           Always follow local municipal signage if rules differ in your neighborhood.
         </p>
+        <div className="mt-3 inline-flex flex-wrap items-center justify-center gap-x-2 gap-y-1 rounded-full border border-slate-200 bg-slate-50 px-3.5 py-1.5 text-xs font-medium text-slate-700">
+          <Users className="h-3.5 w-3.5 text-emerald-600" aria-hidden="true" />
+          <span>
+            Created by <strong className="font-semibold text-slate-900">Team Lead: Khonde Omita Suryakant</strong>
+            {' '}•{' '}
+            <strong className="font-semibold text-slate-900">Co-Lead: Sushmita</strong>
+          </span>
+        </div>
       </div>
     </footer>
   );
