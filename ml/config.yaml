@@ -22,6 +22,10 @@ hf_waste:
     Plastic: "plastic"
     Shoes: "textile"
     Trash: "other"
+    # Lightweight 110 MB Apache-2.0 profile (maixbach/swin-tiny-patch4-window7-224-finetuned-trash_classification)
+    G_M: "metal"
+    Organic: "organic"
+    Other: "other"
 
 clip_zeroshot:
   model_id: "openai/clip-vit-base-patch32"
